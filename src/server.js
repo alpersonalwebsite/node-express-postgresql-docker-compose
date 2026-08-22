@@ -4,8 +4,11 @@ import helmet from 'helmet'
 import morgan from 'morgan'
 
 import userRouter from './resources/users/router'
+import { readPort } from './utils/helpers'
 
-const PORT = process.env.PORT || 3000
+// A NUMBER, not the raw string. app.listen() treats a string as a unix socket path, so PORT=abc
+// used to start a server that nothing could reach: see the note in utils/helpers.js.
+const PORT = readPort('PORT', process.env.PORT, 3000)
 
 const app = express()
 
